@@ -14,7 +14,7 @@
 #
 # Requires exit 0. Offenders (exit 1) block; an unparseable lockfile (exit 2)
 # blocks too — "could not tell" is not "fine". No `|| true`.
-npx --yes "github:rello-platform/scripts#v0.20.0" check-lockfile-ssh
+npx --yes "github:rello-platform/scripts#v0.22.0" check-lockfile-ssh
 
 # ── tag-dist-gate: capture git's ref list BEFORE anything else can drain it.
 # stdin is readable once. Any command below that reads it would otherwise
@@ -111,5 +111,5 @@ echo "[pre-push] All checks passed."
 # One implementation, in @rello-platform/scripts. Requires exit 0: STALE blocks
 # and UNVERIFIED blocks too. No `|| true`.
 if printf '%s\n' "$_dist_gate_refs" | grep -q 'refs/tags/'; then
-  printf '%s\n' "$_dist_gate_refs" | npx --yes "github:rello-platform/scripts#v0.20.0" tag-dist-gate
+  printf '%s\n' "$_dist_gate_refs" | npx --yes "github:rello-platform/scripts#v0.22.0" tag-dist-gate
 fi
